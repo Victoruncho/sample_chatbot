@@ -5,7 +5,6 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-# A fake order database. In real life: a SQL query or an API call.
 FAKE_ORDERS = {
     "TN-1042": {"status": "shipped", "courier": "Speedy", "eta": "tomorrow", "items": ["Logitech MX Master 3S"]},
     "TN-1043": {"status": "processing", "courier": None, "eta": "ships today before 18:00", "items": ["Lenovo ThinkPad E14"]},
@@ -78,5 +77,5 @@ def run_tool(name: str, arguments: dict) -> dict:
         return {"error": f"unknown tool {name}"}
     try:
         return func(**arguments)
-    except TypeError as e:  # the model sent wrong/missing arguments
+    except TypeError as e: 
         return {"error": str(e)}
